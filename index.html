@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Contrat - Florianne</title>
+
+<style>
+body {
+  margin:0;
+  padding:40px;
+  font-family:'Georgia', serif;
+  background:#f4f1e6;
+  color:#222;
+}
+
+.container {
+  max-width:800px;
+  margin:auto;
+  background:white;
+  padding:40px;
+  box-shadow:0 0 20px rgba(0,0,0,0.2);
+  border-radius:10px;
+}
+
+h1 {
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.section {
+  margin-bottom:20px;
+  line-height:1.6;
+}
+
+.signature-area {
+  margin-top:40px;
+  border-top:1px solid #ccc;
+  padding-top:20px;
+}
+
+canvas {
+  border:1px solid #ccc;
+  border-radius:5px;
+  cursor:crosshair;
+}
+
+button {
+  margin-top:10px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+#clear {
+  background:#999;
+  color:white;
+}
+
+#sign {
+  background:black;
+  color:white;
+}
+
+#confirmation {
+  display:none;
+  margin-top:20px;
+  color:green;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Contrat d’Engagement Exceptionnel</h1>
+
+<div class="section">
+<strong>Entre :</strong><br>
+Le Capitaine (ci-après désigné comme “l’Employeur”)<br>
+Et<br>
+Florianne, née le 4 juillet 1997 (ci-après désignée comme “la Passagère”)
+</div>
+
+<div class="section">
+<strong>Article 1 – Rôle :</strong><br>
+La Passagère occupera le rôle officiel de <b>Princesse 👑</b>, dont les responsabilités incluent :
+<ul>
+<li>La gestion de la musique 🎶</li>
+<li>Le massage des épaules du Capitaine 😌</li>
+</ul>
+</div>
+
+<div class="section">
+<strong>Article 2 – Conditions :</strong><br>
+La mission s’exerce dans un environnement mêlant <b>aventure, élégance et complicité</b>.
+</div>
+
+<div class="section">
+<strong>Article 3 – Rémunération :</strong><br>
+Le paiement est établi en nature, dans la nature 🌿.
+</div>
+
+<div class="section">
+<strong>Article 4 – Objectif :</strong><br>
+Construire une vie d’aventure et de luxe, côte à côte, dans une parfaite harmonie ✨
+</div>
+
+<div class="signature-area">
+<strong>Signature de la Passagère :</strong><br><br>
+
+<canvas id="signature" width="500" height="200"></canvas><br>
+
+<button id="clear">Effacer</button>
+<button id="sign">Signer ✍️</button>
+
+<div id="confirmation">Contrat validé… bienvenue à bord 😉</div>
+</div>
+
+</div>
+
+<script>
+const canvas = document.getElementById("signature");
+const ctx = canvas.getContext("2d");
+
+let drawing = false;
+
+canvas.addEventListener("mousedown", () => drawing = true);
+canvas.addEventListener("mouseup", () => drawing = false);
+canvas.addEventListener("mousemove", draw);
+
+canvas.addEventListener("touchstart", () => drawing = true);
+canvas.addEventListener("touchend", () => drawing = false);
+canvas.addEventListener("touchmove", drawTouch);
+
+function draw(e) {
+  if(!drawing) return;
+  ctx.lineWidth = 2;
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "#000";
+
+  ctx.lineTo(e.offsetX, e.offsetY);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(e.offsetX, e.offsetY);
+}
+
+function drawTouch(e) {
+  if(!drawing) return;
+  e.preventDefault();
+
+  const rect = canvas.getBoundingClientRect();
+  const touch = e.touches[0];
+
+  const x = touch.clientX - rect.left;
+  const y = touch.clientY - rect.top;
+
+  ctx.lineWidth = 2;
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "#000";
+
+  ctx.lineTo(x, y);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+}
+
+document.getElementById("clear").addEventListener("click", () => {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+});
+
+document.getElementById("sign").addEventListener("click", () => {
+  document.getElementById("confirmation").style.display = "block";
+});
+</script>
+
+</body>
+</html>
